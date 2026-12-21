@@ -4,6 +4,6 @@
 
 Hands-on coding courses where you write the code yourself, with automatic checks on every mission. Everything runs in your browser: nothing to install.
 
-Help and bug reports: help.academies@protonmail.com
+Help and bug reports: help@handsonacademies.com
 
 This repository holds the built website only, published with GitHub Pages.
