@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-On Academies: Learn to code by building real things.</title>
+<meta name="description" content="Hands-on coding courses where you write the code yourself, with automatic checks on every mission. Everything runs in your browser: nothing to install.">
+<link rel="canonical" href="https://handsonacademies.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hands-On Academies">
+<meta property="og:title" content="Hands-On Academies: Learn to code by building real things.">
+<meta property="og:description" content="Hands-on coding courses where you write the code yourself, with automatic checks on every mission. Everything runs in your browser: nothing to install.">
+<meta property="og:url" content="https://handsonacademies.com/">
+<meta property="og:image" content="https://handsonacademies.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>/* The theme before first paint: the saved choice, else dark. */
+(function () { var t = "dark"; try { t = localStorage.getItem("academies.theme") || "dark"; } catch (e) { }
+  document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; })();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#academies">Skip to the academies</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="Hands-On Academies, home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+        <circle cx="10" cy="22" r="3.2" fill="#ff9b4a"/><circle cx="16" cy="16" r="3.2" fill="#5fb8d9"/><circle cx="22" cy="10" r="3.2" fill="#8a94a8"/>
+      </svg>
+      <span>Hands-On Academies</span>
+    </a>
+    <nav class="nav" aria-label="Academies">
+      <a href="https://launchpad.handsonacademies.com/">Launchpad</a>
+      <a href="https://gradient.handsonacademies.com/">Gradient</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Three hands-on coding academies</p>
+    <h1>Learn to code by building real things.</h1>
+    <p class="lede">Hands-on coding courses where you write the code yourself, with automatic checks on every mission. Everything runs in your browser: nothing to install.</p>
+    <div class="facts">
+      <span><b>Missions</b> you solve in a real code editor</span>
+      <span><b>Automatic checks</b> that tell you what to fix</span>
+      <span><b>Quizzes and review</b> so it sticks</span>
+    </div>
+  </section>
+
+  <section id="academies" class="wrap cards" aria-label="The academies">
+
+    <article class="card lp">
+      <a class="art" href="https://launchpad.handsonacademies.com/" tabindex="-1" aria-hidden="true"><img src="img/launchpad.jpg" alt="" width="960" height="360"></a>
+      <div class="body">
+        <p class="meta">Ages 11–13 · Python from zero</p>
+        <h2><a href="https://launchpad.handsonacademies.com/">Launchpad Academy</a></h2>
+        <p>Your first steps in real coding, no experience needed. Draw with a turtle, build games, crack secret codes,
+          and finish with a text adventure of your own.</p>
+        <ul>
+          <li>Turtle drawings and pixel art</li>
+          <li>Guess-the-number, races and battles</li>
+          <li>Secret codes, quizzes and saved high scores</li>
+        </ul>
+      </div>
+      <div class="foot">
+        <span class="detail">15 lessons · the first 3 are free</span>
+        <a class="go" href="https://launchpad.handsonacademies.com/">Start Launchpad <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="card ga">
+      <a class="art" href="https://gradient.handsonacademies.com/" tabindex="-1" aria-hidden="true"><img src="img/gradient.jpg" alt="" width="960" height="360"></a>
+      <div class="body">
+        <p class="meta">For programmers · AI from first principles</p>
+        <h2><a href="https://gradient.handsonacademies.com/">Gradient Academy</a></h2>
+        <p>Build modern AI from scratch in Python and NumPy, one piece at a time, until you've trained, sampled and
+          quantized a small GPT of your own.</p>
+        <ul>
+          <li>An autograd engine and neural networks</li>
+          <li>A BPE tokenizer, attention and transformers</li>
+          <li>Scaling, fine-tuning, evals, RAG and agents</li>
+        </ul>
+      </div>
+      <div class="foot">
+        <span class="detail">17 lessons · free</span>
+        <a class="go" href="https://gradient.handsonacademies.com/">Start Gradient <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="card bm soon" aria-label="Bare Metal Academy, coming soon">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 40h120l20 20h90"/><path d="M0 90h80l20-20h70"/><path d="M0 140h140l20-20h70"/>
+            <path d="M480 50H360l-20 20h-90"/><path d="M480 110H380l-20 10h-110"/><path d="M480 150H330l-20-20h-60"/>
+            <path d="M200 0v40M230 0v30M260 0v40M200 180v-40M230 180v-30M260 180v-40"/>
+          </g>
+          <g fill="currentColor"><circle cx="230" cy="60" r="3"/><circle cx="170" cy="70" r="3"/><circle cx="230" cy="120" r="3"/>
+            <circle cx="250" cy="70" r="3"/><circle cx="250" cy="120" r="3"/><circle cx="250" cy="130" r="3"/></g>
+          <rect x="185" y="40" width="90" height="100" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="197" cy="52" r="3" fill="currentColor"/>
+        </svg>
+        <span class="tag">Coming soon</span>
+      </div>
+      <div class="body">
+        <p class="meta">Coming soon</p>
+        <h2>Bare Metal Academy</h2>
+        <p>The third academy is on its way.</p>
+      </div>
+      <div class="foot">
+        <span class="detail">Not open yet</span>
+        <span class="go off" aria-disabled="true">Coming soon</span>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="how wrap" aria-labelledby="how">
+    <h2 id="how">How every academy works</h2>
+    <ol>
+      <li><b>Read</b><span>Short notes with examples you can try straight away.</span></li>
+      <li><b>Build</b><span>Missions in a lab with a real editor. Your code runs in your browser.</span></li>
+      <li><b>Check</b><span>Press Check: automatic tests say what works and what to fix.</span></li>
+      <li><b>Remember</b><span>A quiz opens the next lesson, and review cards bring old ideas back.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap bottom">
+  <span>© 2026 Hands-On Academies</span>
+  <span>Help and bug reports: <a href="mailto:help.academies@protonmail.com">help.academies@protonmail.com</a></span>
+</footer>
+
+<script>
+(function () {
+  var b = document.getElementById("theme");
+  function show() {
+    var dark = document.documentElement.dataset.theme !== "light";
+    var label = dark ? "Switch to light mode" : "Switch to dark mode";
+    b.setAttribute("aria-label", label); b.title = label;
+  }
+  b.addEventListener("click", function () {
+    var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("academies.theme", next); } catch (e) { }
+    show();
+  });
+  show();
+})();
+</script>
+</body>
+</html>
