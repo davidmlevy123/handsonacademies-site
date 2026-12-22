@@ -194,3 +194,29 @@ h1, .track h2, .about h2, .card h2 { font-family: var(--display); font-weight: 6
 /* the page for addresses that don't exist (404.html) */
 .lost { padding: 96px 0 120px; }
 .lost p { max-width: 52ch; color: var(--muted); font-size: 19px; }
+
+/* star ratings and picked reviews, one card per academy */
+.reviews { padding: 56px 0; border-top: 1px solid var(--line); }
+.reviews h2 { margin: 0 0 10px; font: 600 clamp(26px, 3.2vw, 36px)/1.14 var(--display); letter-spacing: -.012em; }
+.rev-note { margin: 0 0 26px; max-width: 62ch; color: var(--muted); }
+.ratings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.rating { display: flex; flex-direction: column; min-width: 0; padding: 24px; background: var(--panel); border: 1px solid var(--line2); border-radius: 6px; }
+.rating h3 { margin: 0 0 8px; font-size: 18px; }
+.score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 52px; }
+.avg { font: 600 44px/1 var(--display); }
+.count, .score .note { color: var(--muted); }
+.stars5 { position: relative; display: inline-block; flex: none; width: 120px; height: 24px; }
+.stars5 span { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; }
+.stars5 .off { width: 100%; }
+.stars5 svg { display: block; width: 120px; height: 24px; fill: var(--line2); }
+.stars5 .on svg { fill: #f5b83d; }
+[data-theme="light"] .stars5 .on svg { fill: #d98a00; }
+.said blockquote { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.said .stars5 { width: 80px; height: 16px; }
+.said .stars5 svg { width: 80px; height: 16px; }
+.said p { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.write { margin-top: auto; padding-top: 20px; font-weight: 600; text-decoration: none; }
+.write:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rating.lp .write { color: var(--lp1); } .rating.ga .write { color: var(--ga2); }
+[data-theme="light"] .rating.lp .write { color: #c2410c; } [data-theme="light"] .rating.ga .write { color: #0b7a50; }
+@media (max-width: 760px) { .ratings { grid-template-columns: 1fr; } }
