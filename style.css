@@ -143,12 +143,10 @@ h1, .track h2, .about h2, .card h2 { font-family: var(--display); font-weight: 6
 .pick.ga { background: linear-gradient(90deg, var(--ga1), var(--ga2)); }
 .pick:hover { filter: brightness(1.07); }
 .fine { margin: 14px 0 0; color: var(--faint); font-size: 14px; }
-.hero-shots { position: relative; aspect-ratio: 16 / 11; }
+.hero-shots { position: relative; padding-bottom: 36px; }      /* one lab, close enough to read the code, and what it draws */
+.hero-shots .drawing { position: absolute; right: -12px; bottom: 0; width: 40%; }
 .shot { margin: 0; border-radius: 6px; overflow: hidden; border: 1px solid var(--line2); background: var(--panel); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
 .shot img { display: block; width: 100%; height: auto; }
-.hero-shots .shot { position: absolute; width: 88%; }
-.hero-shots .back { right: 0; top: 0; opacity: .85; }
-.hero-shots .front { left: 0; bottom: 0; }
 .track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
 .track.ga .shot { order: -1; }
 .track .meta { margin: 0 0 8px; font: 600 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
@@ -172,7 +170,7 @@ h1, .track h2, .about h2, .card h2 { font-family: var(--display); font-weight: 6
 @media (max-width: 900px) {
   .hero, .track { grid-template-columns: 1fr; gap: 28px; }
   .track.ga .shot { order: 0; }
-  .hero-shots { aspect-ratio: 16 / 12; }
+  .hero-shots .drawing { right: 8px; }
 }
 @media (max-width: 520px) { .pick { min-width: 0; width: 100%; } }
 
@@ -187,13 +185,12 @@ h1, .track h2, .about h2, .card h2 { font-family: var(--display); font-weight: 6
 [data-theme="light"] .pick.lp, [data-theme="light"] .track.lp .go { background: linear-gradient(90deg, #c2410c, #be185d); }
 [data-theme="light"] .pick.ga, [data-theme="light"] .track.ga .go { background: linear-gradient(90deg, #2f4fd0, #0b7a50); }
 
-/* phones: a whole desktop page is unreadable that small, so show the code up close with its drawing, and zoom the others */
-.hero-shots .phone-code, .hero-shots .phone-drawing { display: none; }
+/* phones: a whole desktop page is unreadable that small, so zoom in on it */
 @media (max-width: 640px) {
-  .hero-shots { aspect-ratio: auto; }
-  .hero-shots .back, .hero-shots .front { display: none; }
-  .hero-shots .phone-code { display: block; position: static; width: 100%; }
-  .hero-shots .phone-drawing { display: block; right: 10px; bottom: 10px; width: 30%; box-shadow: none; }
   .track .shot { aspect-ratio: 1; }
   .track .shot img { width: 180%; max-width: none; }
 }
+
+/* the page for addresses that don't exist (404.html) */
+.lost { padding: 96px 0 120px; }
+.lost p { max-width: 52ch; color: var(--muted); font-size: 19px; }
