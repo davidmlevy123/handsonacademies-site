@@ -54,11 +54,14 @@ img, svg { display: block; max-width: 100%; height: auto; }
 
 /* hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; padding-block: 12px 64px; }
-h1 { font-size: clamp(38px, 4.9vw, 68px); line-height: 1.02; }
-.hero-text p { max-width: 34em; margin: 24px 0 32px; font-size: 19px; color: var(--mat-text); }
+h1 { font-size: clamp(30px, 4.1vw, 58px); line-height: 1.04; }
+.choose { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .choose { margin-top: 28px; }
+.hero-text p { max-width: 34em; margin: 24px 0 0; font-size: 19px; color: var(--mat-text); }
 .hero:has(.program) { row-gap: 0; }
-.hero:has(.program) .hero-text { grid-row: 1 / span 2; align-self: start; margin-top: clamp(24px, 8vw, 120px); }
-.hero-art svg { display: block; width: 82%; margin-left: auto; }
+.hero:has(.program) .hero-text { grid-row: 1 / span 2; align-self: start; margin-top: clamp(16px, 5vh, 72px); }
+/* the drawing gives way so that the code under it is on the first screen, on a laptop too */
+.hero-art svg { display: block; width: clamp(200px, 100svh - 372px, 82%); margin-left: auto; }
 .ring, .ticks, .arc { fill: none; }
 .ring { stroke: rgba(255, 255, 255, .5); stroke-width: 1.5; }
 .ticks { stroke: rgba(255, 255, 255, .45); stroke-width: 12; stroke-dasharray: .3 4.7; stroke-dashoffset: .15; }
@@ -89,35 +92,36 @@ h1 { font-size: clamp(38px, 4.9vw, 68px); line-height: 1.02; }
 #say:empty { display: none; }
 #say.bad { color: #b3261e; font-weight: 550; }
 
-/* courses: as many columns as fit, so any number of courses works */
+/* courses: a section per audience, each with as many columns as fit, so any number of courses works */
 .courses { padding-block: clamp(56px, 7vw, 96px); }
 .courses-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 32px; }
-.filter { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 6px; background: transparent;
-  color: var(--ink); font: 600 16px/1.2 var(--sans); cursor: pointer; }
-.filter button:hover { border-color: var(--ink); }
-.filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.groups { display: grid; gap: 48px 24px; }
+.groups.pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.groups.pair .cards { grid-template-columns: minmax(0, 1fr); height: 100%; }
+.group { display: grid; grid-template-rows: auto 1fr; gap: 18px; scroll-margin-top: 20px; }
+.group > h3 { font-size: 24px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: 6px; overflow: hidden; }
-.cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
-.cover svg { position: absolute; width: 96%; left: 50%; top: 50%; translate: -50% -50%; fill: none; stroke-width: .9; transition: rotate .5s; }
-.card:hover .cover svg { rotate: 12deg; }
+.result { display: flex; flex-direction: column; gap: 14px; min-height: 278px; padding: 22px 24px 18px; background: var(--cover); color: var(--cover-ink); }
+.result pre { flex: 1; padding: 14px 16px; border-radius: 4px; background: #fff; color: #14201c; font: 500 15px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.result pre b { color: #a3195b; font-weight: 600; }
+.result figcaption { font-size: 16px; line-height: 1.35; font-weight: 550; }
 .words { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
-.card h3 { font-size: 23px; }
-.card h3 a { text-decoration: none; }
-.card h3 a::after { content: ""; position: absolute; inset: 0; }          /* the whole card is the link */
-.card:hover h3 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.card h4 { margin: 0; font: 400 23px/1.08 var(--display); }
+.card h4 a { text-decoration: none; }
+.card h4 a::after { content: ""; position: absolute; inset: 0; }          /* the whole card is the link */
+.card:hover h4 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .card:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
-.card h3 a:focus-visible { outline: none; }
+.card h4 a:focus-visible { outline: none; }
 .headline { margin-top: 6px; font-size: 19px; line-height: 1.3; font-weight: 600; }
 .who { margin: 10px 0 16px; color: var(--soft); }
 .free { margin-top: auto; font-weight: 600; }
-.card.soon { min-height: 150px; justify-content: center; padding: 24px; border: 2px dashed var(--line); background: transparent; }
-.card.soon p { margin-top: 8px; color: var(--soft); }
+.soon { margin-top: 28px; color: var(--soft); }
+.soon b { color: var(--ink); }
 
 /* how it works */
 .how { padding-block: 0 clamp(56px, 7vw, 96px); }
-.how img { width: 100%; margin-top: 32px; border-radius: 6px 6px 0 0; }
+.how video { display: block; width: 100%; height: auto; margin-top: 32px; border-radius: 6px 6px 0 0; background: #0d0a1c; }
 .how ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 32px clamp(22px, 2.6vw, 36px) 36px;
   background: var(--paper); border-radius: 0 0 6px 6px; }
 .how h3 { margin-bottom: 8px; font-size: 22px; }
@@ -148,6 +152,8 @@ h1 { font-size: clamp(38px, 4.9vw, 68px); line-height: 1.02; }
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; padding-block: clamp(56px, 7vw, 96px); }
 .about div { max-width: 40em; font-size: 19px; }
 .about p + p { margin-top: 16px; }
+.about .me { float: right; width: min(180px, 40%); margin: 0 0 16px 24px; border-radius: 6px; }
+.about a { text-underline-offset: 4px; }
 .about b { font-weight: 600; overflow-wrap: anywhere; }
 
 /* a course's preview page */
@@ -193,11 +199,13 @@ html:has(#viewer[open]) { overflow: hidden; }
 .prices b { font: 400 28px/1.1 var(--display); }
 .prices p { margin-top: 10px; color: var(--soft); }
 .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 40px; }
+#parents { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 0; }
 .ask details { border-top: 2px solid var(--line); }
 .ask summary { padding-block: 18px; font-size: 19px; font-weight: 600; cursor: pointer; }
 .ask details p { max-width: 40em; padding-bottom: 22px; color: var(--soft); }
 .end .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-block: clamp(48px, 6vw, 80px); }
 .end h2 { flex: 1 1 100%; }
+.end .choose { flex: 1 1 100%; }
 .end .back { padding-block: 10px; font-weight: 600; text-underline-offset: 4px; }
 
 footer { background: var(--paper); }
@@ -224,7 +232,13 @@ footer a:hover { text-decoration-color: currentColor; }
   .hero:has(.program) .hero-text { grid-row: auto; margin-top: 0; }
   .hero-art { width: min(100%, 520px); margin: 28px auto 0; }
   .hero-art svg { width: 100%; }
-  .program { grid-column: 1; margin: 20px 0 0; }
+  /* the code comes before the drawing and the small print, so it is on a phone's first screen */
+  .hero:has(.program) { padding-top: 8px; }
+  .hero:has(.program) .hero-text { display: contents; }
+  .hero:has(.program) .hero-text p { order: 3; margin-top: 28px; }
+  .hero .choose { margin-top: 18px; }
+  .hero-art { order: 2; }
+  .program { grid-column: 1; order: 1; margin: 20px 0 0; }
   .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about, footer .wrap { grid-template-columns: minmax(0, 1fr); }
 }
@@ -234,7 +248,9 @@ footer a:hover { text-decoration-color: currentColor; }
   .shots, .stages > li, .ask { grid-template-columns: minmax(0, 1fr); }
   .cover-art { max-width: 340px; margin-inline: auto; }
   .top nav { display: none; }
+  .hero .choose .button { flex: 1 1 100%; justify-content: center; min-height: 46px; padding-block: 8px; }
+  .top { padding-block: 10px; }
 }
 @media (max-width: 460px) { .how ol { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
 @media (pointer: coarse) { .editor pre, .editor textarea { font-size: 16px; } }      /* smaller text makes iPhones zoom in */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cover svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

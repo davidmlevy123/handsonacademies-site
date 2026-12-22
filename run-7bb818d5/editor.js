@@ -1,8 +1,8 @@
 /* The home page's editor: a small program, real Python in a worker, and the drawing on the mat.
 
    While only the angle differs from the program the page came with, the picture is worked out right here, so the
-   slider is instant. Any other change runs in real Python, which (several MB) is only downloaded once someone clicks
-   into the code. */
+   slider is instant. Any other change runs in real Python (several MB), which starts downloading as soon as someone
+   touches the program: a tap, a click, the keyboard, or the mouse resting on the code. */
 const RUN_SECONDS = 10, MOST_SHAPES = 8000, RADIUS = 212;
 const $ = id => document.getElementById(id);
 const code = $("code"), paint = $("paint"), slider = $("angle"), runButton = $("run"), say = $("say"), art = $("drawing");
@@ -107,7 +107,13 @@ function changed() {
   if (angle !== null) { draw(spiral(angle)); tell("", ""); } else { python(); tell("", "Press Run to see what it draws."); }
 }
 code.addEventListener("scroll", sync);
-code.addEventListener("focus", () => python());            // a head start: the first download is the slow part
+/* A head start, so that Run is quick: the first download is the slow part */
+const program = code.closest(".program");
+let resting = 0;
+program.addEventListener("pointerdown", () => python());
+program.addEventListener("focusin", () => python());
+code.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !navigator.connection?.saveData) resting = setTimeout(python, 250); });
+code.addEventListener("pointerleave", () => clearTimeout(resting));
 code.addEventListener("input", changed);
 code.addEventListener("keydown", e => {
   if (e.key !== "Enter" || e.isComposing) return;

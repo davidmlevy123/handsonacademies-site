@@ -15,18 +15,15 @@
   });
   label();
 
-  /* "who is it for", present once there are enough courses */
-  var filter = document.querySelector(".filter");
-  if (filter) {
-    filter.hidden = false;
-    filter.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      filter.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      document.querySelectorAll(".card").forEach(function (c) {
-        c.hidden = b.dataset.show !== "" && c.dataset.group !== b.dataset.show;
-      });
-    });
+  /* the recording plays by itself (it has no sound) once it's on screen, unless the visitor asked for less movement */
+  var demo = document.getElementById("demo");
+  if (demo && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var seen = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      seen.disconnect();
+      demo.play().catch(function (e) { console.warn("The recording waits for a click:", e.message); });
+    }, { threshold: .6 });
+    seen.observe(demo);
   }
 
   /* a course page's screenshots, opened large: arrow keys or buttons to move, Esc, the X or a click outside to leave.
@@ -64,8 +61,8 @@
     viewer.addEventListener("close", function () { links[at].focus(); });
   }
 
-  /* the star ratings: read from each course's database (public_reviews() in its supabase/reviews.sql) when they come
-     near the screen. Visitors write the messages, so they go in as text, never as HTML. */
+  /* the star ratings: read from each course's database (public_reviews() in its supabase/reviews.sql). A course's card,
+     and the whole section, stay hidden until it has enough reviews (data-min) to mean something. Visitors write the messages, so they go in as text, never as HTML. */
   var SVG = "http://www.w3.org/2000/svg";
   function row() {
     var svg = document.createElementNS(SVG, "svg");
@@ -92,21 +89,17 @@
       headers: { apikey: card.dataset.key, "Content-Type": "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error("public_reviews answered " + r.status); return r.json(); })
       .then(function (d) {
-        if (!d.count) { score.textContent = "No reviews yet. Yours could be the first."; return; }
+        if (d.count < Number(card.dataset.min)) return;
         score.replaceChildren(text("b", Number(d.average).toFixed(1)), stars(d.average),
-          text("span", d.count === 1 ? "1 review" : d.count + " reviews"));
+          text("span", d.count + " reviews"));
         d.reviews.forEach(function (r) {
           var q = document.createElement("blockquote");
           q.append(stars(r.stars), text("p", r.message));
           said.append(q);
         });
+        card.hidden = document.getElementById("reviews").hidden = false;
       })
-      .catch(function (e) { console.error(e); score.textContent = "The rating couldn't load just now."; });
+      .catch(function (e) { console.error("The rating didn't load:", e); });
   }
-  var rated = document.querySelectorAll(".rating");
-  if (!("IntersectionObserver" in window)) { rated.forEach(rate); return; }
-  var near = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); rate(e.target); } });
-  }, { rootMargin: "400px" });
-  rated.forEach(function (c) { near.observe(c); });
+  document.querySelectorAll(".rating").forEach(rate);
 })();
