@@ -14,11 +14,18 @@
   color-scheme: light;
 }
 
+/* Serif headings, sans text; the monospaced font is for code only. */
+:root {
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+}
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 17px/1.6 var(--sans);
   background-image:
     radial-gradient(900px 420px at 15% -8%, var(--glow), transparent 70%),
     radial-gradient(700px 360px at 95% 0%, rgba(61, 220, 151, .06), transparent 70%);
@@ -47,9 +54,10 @@ a { color: inherit; }
 
 /* hero */
 .hero { padding: 72px 0 44px; }
-.eyebrow { margin: 0 0 14px; font: 600 13px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em;
+.eyebrow { margin: 0 0 14px; font: 600 13px/1 var(--sans); letter-spacing: .08em;
   text-transform: uppercase; color: var(--ga2); }
-h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height: 1.06; letter-spacing: -.02em; font-weight: 600; }
+h1, .track h2, .about h2, .card h2 { font-family: var(--display); font-weight: 600; }
 .lede { max-width: 58ch; margin: 20px 0 0; color: var(--muted); font-size: 19px; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; color: var(--muted); font-size: 15px; }
 .facts span { position: relative; padding-left: 16px; }
@@ -71,11 +79,11 @@ h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height:
 .bm .art { background: var(--panel2); color: color-mix(in srgb, var(--bm) 55%, transparent); }
 .bm .art svg { width: 100%; height: 100%; display: block; }
 .bm .art::after { background: repeating-linear-gradient(90deg, var(--bm) 0 10px, transparent 10px 16px); opacity: .6; }
-.tag { position: absolute; right: 12px; top: 12px; font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace;
+.tag { position: absolute; right: 12px; top: 12px; font: 600 11px/1 var(--sans);
   letter-spacing: .08em; text-transform: uppercase; color: var(--text); background: var(--bg);
   border: 1px solid var(--line2); padding: 6px 8px; border-radius: 3px; }
 .body { padding: 22px 22px 4px; flex: 1; }
-.body > .meta { margin: 0 0 8px; font: 600 12px/1.3 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em;
+.body > .meta { margin: 0 0 8px; font: 600 12px/1.3 var(--sans); letter-spacing: .06em;
   text-transform: uppercase; color: var(--a1); }
 .soon .body > .meta { color: var(--faint); }
 .card h2 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.02em; line-height: 1.2; }
@@ -97,13 +105,13 @@ h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height:
 
 /* how it works */
 .how { padding: 8px 0 72px; }
-.how h2 { font-size: 15px; font: 600 13px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em;
+.how h2 { font-size: 15px; font: 600 13px/1 var(--sans); letter-spacing: .08em;
   text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
 .how ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line2); counter-reset: step; }
 .how li { padding: 18px 20px 4px 0; counter-increment: step; }
 .how li b { display: block; font-size: 17px; margin-bottom: 4px; }
-.how li b::before { content: "0" counter(step) "  "; font: 600 13px "JetBrains Mono", ui-monospace, monospace; color: var(--ga2); white-space: pre; }
+.how li b::before { content: "0" counter(step) "  "; font: 600 13px var(--sans); color: var(--ga2); white-space: pre; }
 .how li span { color: var(--muted); font-size: 15px; }
 
 /* footer */
@@ -143,16 +151,16 @@ h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height:
 .hero-shots .front { left: 0; bottom: 0; }
 .track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
 .track.ga .shot { order: -1; }
-.track .meta { margin: 0 0 8px; font: 600 12.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.track .meta { margin: 0 0 8px; font: 600 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 .track.lp .meta { color: var(--lp1); } .track.ga .meta { color: var(--ga2); }
-.track h2 { margin: 0 0 12px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12; letter-spacing: -.02em; }
+.track h2 { margin: 0 0 12px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.14; letter-spacing: -.012em; }
 .track p { color: var(--muted); margin: 0 0 14px; }
 .track ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .track li { color: var(--muted); padding-left: 18px; position: relative; }
 .track li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; }
 .track.lp li::before { background: var(--lp1); } .track.ga li::before { background: var(--ga2); }
 .track li b, .track .price b { color: var(--text); }
-.track code { font: 500 .92em "JetBrains Mono", ui-monospace, monospace; color: var(--text); }
+.track code { font: 500 .92em var(--mono); color: var(--text); }
 .track .price { padding: 12px 14px; border: 1px solid var(--line2); border-radius: 6px; background: var(--panel); }
 .track .go { display: inline-block; padding: 11px 18px; border-radius: 6px; font-weight: 700; text-decoration: none; color: #0b0f17; }
 .track.lp .go { background: linear-gradient(90deg, var(--lp1), var(--lp2)); }
