@@ -29,6 +29,41 @@
     });
   }
 
+  /* a course page's screenshots, opened large: arrow keys or buttons to move, Esc, the X or a click outside to leave.
+     Without this script (or with Ctrl+click) each one is a plain link to its picture. */
+  var viewer = document.getElementById("viewer");
+  if (viewer) {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".shots a")), at = 0;
+    var big = viewer.querySelector("img");
+    var show = function (i) {
+      at = (i + links.length) % links.length;
+      big.src = links[at].href;
+      big.alt = links[at].querySelector("img").alt;
+      viewer.querySelector("p").textContent = links[at].parentNode.querySelector("figcaption").textContent;
+      viewer.querySelector("small").textContent = (at + 1) + " of " + links.length;
+    };
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        viewer.showModal();                       // Esc closes it: that's built into <dialog>
+      });
+    });
+    viewer.querySelectorAll("[data-go]").forEach(function (b) {
+      b.hidden = links.length < 2;
+      b.addEventListener("click", function () { show(at + Number(b.dataset.go)); });
+    });
+    viewer.querySelector(".close").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      show(at + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    viewer.addEventListener("close", function () { links[at].focus(); });
+  }
+
   /* the star ratings: read from each course's database (public_reviews() in its supabase/reviews.sql) when they come
      near the screen. Visitors write the messages, so they go in as text, never as HTML. */
   var SVG = "http://www.w3.org/2000/svg";
