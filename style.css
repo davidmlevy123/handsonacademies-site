@@ -167,3 +167,25 @@ h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height:
   .hero-shots { aspect-ratio: 16 / 12; }
 }
 @media (max-width: 520px) { .pick { min-width: 0; width: 100%; } }
+
+/* a learner's own words */
+.quote { margin: 0 0 18px; padding-left: 16px; border-left: 3px solid var(--lp1); }
+.quote blockquote { margin: 0; font-size: 18px; color: var(--text); }
+.quote figcaption { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* light theme buttons: white text, on gradients dark enough to read it (at least 4.5:1 all the way across) */
+[data-theme="light"] .pick, [data-theme="light"] .track .go { color: #fff; }
+[data-theme="light"] .pick small { opacity: 1; }
+[data-theme="light"] .pick.lp, [data-theme="light"] .track.lp .go { background: linear-gradient(90deg, #c2410c, #be185d); }
+[data-theme="light"] .pick.ga, [data-theme="light"] .track.ga .go { background: linear-gradient(90deg, #2f4fd0, #0b7a50); }
+
+/* phones: a whole desktop page is unreadable that small, so show the code up close with its drawing, and zoom the others */
+.hero-shots .phone-code, .hero-shots .phone-drawing { display: none; }
+@media (max-width: 640px) {
+  .hero-shots { aspect-ratio: auto; }
+  .hero-shots .back, .hero-shots .front { display: none; }
+  .hero-shots .phone-code { display: block; position: static; width: 100%; }
+  .hero-shots .phone-drawing { display: block; right: 10px; bottom: 10px; width: 30%; box-shadow: none; }
+  .track .shot { aspect-ratio: 1; }
+  .track .shot img { width: 180%; max-width: none; }
+}
