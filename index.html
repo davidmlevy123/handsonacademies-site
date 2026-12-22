@@ -22,185 +22,147 @@
   document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1faa7764">
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&family=Source+Code+Pro:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=95309931">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Course", "name": "Launchpad Academy", "description": "Children start with print(\"Hello\") and work up to games, secret codes, pixel art and a text adventure of their own, in friendly steps with hints and automatic checks.", "url": "https://handsonacademies.com/launchpad/", "provider": {"@type": "Organization", "name": "Hands-On Academies", "url": "https://handsonacademies.com/"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Course", "name": "Gradient Academy", "description": "Write the pieces yourself in Python and NumPy, with no frameworks until you could have written them. The maths you need is taught as you go.", "url": "https://handsonacademies.com/gradient/", "provider": {"@type": "Organization", "name": "Hands-On Academies", "url": "https://handsonacademies.com/"}}}]}</script>
 </head>
 <body>
-<a class="skip" href="#academies">Skip to the academies</a>
+<a class="skip" href="#courses">Skip to the courses</a>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="./" aria-label="Hands-On Academies, home">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
-        <circle cx="10" cy="22" r="3.2" fill="#ff9b4a"/><circle cx="16" cy="16" r="3.2" fill="#5fb8d9"/><circle cx="22" cy="10" r="3.2" fill="#8a94a8"/>
-      </svg>
-      <span>Hands-On Academies</span>
-    </a>
-    <nav class="nav" aria-label="Academies">
-      <a href="https://launchpad.handsonacademies.com/">Launchpad</a>
-      <a href="https://gradient.handsonacademies.com/">Gradient</a>
-      <button class="theme" type="button" id="theme" aria-label="Switch to light mode" title="Switch to light mode">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>
+<div class="mat">
+  <header class="wrap top">
+    <a class="brand" href="./" aria-label="Hands-On Academies, home">Hands-On Academies</a>
+    <nav aria-label="Page">
+      <a href="#courses">Courses</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
     </nav>
-  </div>
-</header>
+    <button class="theme" type="button" id="theme" aria-label="Switch to light mode">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </header>
+
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="hero-text">
+      <h1 id="title">Learn to code by building real things.</h1>
+      <p>You write real Python yourself, mission by mission, and automatic checks tell you what works and what to fix. Nothing to install, and you can start without an account.</p>
+      <a class="button" href="#courses">Choose a course</a>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="-300 -300 600 600" role="img" aria-label="A twisting spiral of coloured lines, drawn by the short program on this page">
+        <circle class="ring" r="262"/>
+        <circle class="ticks" r="255" pathLength="360"/>
+        <circle class="ticks tens" r="249" pathLength="360"/>
+        <path class="arc" id="arc" d=""/>
+        <g class="thread" id="drawing"><path stroke="cyan" d="M-1.5 -2.8L-1.5 -2.8M-6.2 2.5L3.9 1.8M-10.1 8.3L9.9 5.5M-13.3 14.7L16.5 8.4M-15.5 21.6L23.4 10.4M-16.8 28.8L30.7 11.5M-17.2 36.4L38.3 11.6M-16.6 44L46 10.8M-14.9 51.8L53.8 8.9M-12.3 59.5L61.5 5.9M-8.6 67.1L69 2M-3.9 74.4L76.3 -3M1.8 81.4L83.1 -8.9M8.5 88L89.5 -15.8M16.1 93.9L95.4 -23.6M24.6 99.3L100.5 -32.3M33.9 103.8L104.9 -41.8M43.9 107.6L108.4 -52.1M54.7 110.4L111 -63M66 112.3L112.6 -74.5M77.9 113L113.1 -86.5M90.2 112.7L112.4 -98.8M102.8 111.1L110.6 -111.5M115.7 108.4L107.5 -124.4M128.6 104.4L103.2 -137.4M141.6 99.1L97.6 -150.3M154.4 92.5L90.7 -163M166.9 84.6L82.4 -175.5M179.1 75.3L72.9 -187.6M190.8 64.8L62.1 -199.1"/><path stroke="magenta" d="M-1.5 -2.8L-1.5 -5.3M3.9 1.8L2.8 -10.9M9.9 5.5L6.4 -17M16.5 8.4L9 -23.7M23.4 10.4L10.8 -30.7M30.7 11.5L11.7 -38.1M38.3 11.6L11.6 -45.7M46 10.8L10.4 -53.5M53.8 8.9L8.3 -61.2M61.5 5.9L5.1 -68.9M69 2L0.9 -76.4M76.3 -3L-4.3 -83.5M83.1 -8.9L-10.5 -90.3M89.5 -15.8L-17.6 -96.6M95.4 -23.6L-25.7 -102.2M100.5 -32.3L-34.6 -107.2M104.9 -41.8L-44.3 -111.4M108.4 -52.1L-54.7 -114.7M111 -63L-65.7 -117M112.6 -74.5L-77.4 -118.3M113.1 -86.5L-89.5 -118.5M112.4 -98.8L-102 -117.6M110.6 -111.5L-114.7 -115.5M107.5 -124.4L-127.6 -112.1M103.2 -137.4L-140.6 -107.4M97.6 -150.3L-153.4 -101.5M90.7 -163L-166.1 -94.2M82.4 -175.5L-178.5 -85.7M72.9 -187.6L-190.5 -75.8M62.1 -199.1L-201.9 -64.7"/><path stroke="yellow" d="M-1.5 -5.3L-6.6 -5.1M2.8 -10.9L-12.3 -9.3M6.4 -17L-18.6 -12.6M9 -23.7L-25.3 -15.1M10.8 -30.7L-32.5 -16.6M11.7 -38.1L-40 -17.3M11.6 -45.7L-47.6 -16.9M10.4 -53.5L-55.4 -15.5M8.3 -61.2L-63.1 -13.1M5.1 -68.9L-70.7 -9.6M0.9 -76.4L-78.1 -5.2M-4.3 -83.5L-85.2 0.3M-10.5 -90.3L-91.9 6.7M-17.6 -96.6L-98 14.1M-25.7 -102.2L-103.5 22.3M-34.6 -107.2L-108.3 31.4M-44.3 -111.4L-112.2 41.3M-54.7 -114.7L-115.3 51.9M-65.7 -117L-117.4 63.1M-77.4 -118.3L-118.4 74.9M-89.5 -118.5L-118.4 87.1M-102 -117.6L-117.1 99.6M-114.7 -115.5L-114.7 112.4M-127.6 -112.1L-111 125.3M-140.6 -107.4L-106 138.3M-153.4 -101.5L-99.7 151.1M-166.1 -94.2L-92.2 163.8M-178.5 -85.7L-83.3 176.1M-190.5 -75.8L-73.1 187.9M-201.9 -64.7L-61.6 199.1"/><path stroke="orange" d="M-6.6 -5.1L-6.2 2.5M-12.3 -9.3L-10.1 8.3M-18.6 -12.6L-13.3 14.7M-25.3 -15.1L-15.5 21.6M-32.5 -16.6L-16.8 28.8M-40 -17.3L-17.2 36.4M-47.6 -16.9L-16.6 44M-55.4 -15.5L-14.9 51.8M-63.1 -13.1L-12.3 59.5M-70.7 -9.6L-8.6 67.1M-78.1 -5.2L-3.9 74.4M-85.2 0.3L1.8 81.4M-91.9 6.7L8.5 88M-98 14.1L16.1 93.9M-103.5 22.3L24.6 99.3M-108.3 31.4L33.9 103.8M-112.2 41.3L43.9 107.6M-115.3 51.9L54.7 110.4M-117.4 63.1L66 112.3M-118.4 74.9L77.9 113M-118.4 87.1L90.2 112.7M-117.1 99.6L102.8 111.1M-114.7 112.4L115.7 108.4M-111 125.3L128.6 104.4M-106 138.3L141.6 99.1M-99.7 151.1L154.4 92.5M-92.2 163.8L166.9 84.6M-83.3 176.1L179.1 75.3M-73.1 187.9L190.8 64.8M-61.6 199.1L201.9 53.1"/></g>
+      </svg>
+    </div>
+    <div class="program">
+      <div class="editor">
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="code" rows="8" aria-label="Python program: change it and press Run" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" readonly>colors = [&quot;cyan&quot;, &quot;magenta&quot;,
+          &quot;yellow&quot;, &quot;orange&quot;]
+size = 0
+for color in colors * 30:
+    t.color(color)
+    t.forward(size)
+    t.left(91)
+    size = size + 2</textarea>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <p>This is real Python. Change anything.</p>
+        <label for="angle">Angle</label>
+        <input type="range" id="angle" min="60" max="179" value="91">
+        <div><button type="button" id="run" title="Ctrl+Enter">Run</button><button type="button" id="reset" hidden>Start over</button></div>
+        <p id="say" role="status"></p>
+      </div>
+    </div>
+  </section>
+</div>
 
 <main>
-  <section class="hero wrap" aria-labelledby="title">
-    <div class="hero-text">
-      <p class="eyebrow">Hands-on coding courses, in your browser</p>
-      <h1 id="title">Learn to code by building real things.</h1>
-      <p class="lede">You write real Python yourself, mission by mission, and automatic checks tell you what works and what to fix. Nothing to install, and you can start without an account.</p>
-      <div class="picks">
-        <a class="pick lp" href="https://launchpad.handsonacademies.com/"><small>Kids 11 to 13 · Python from zero</small><b>Start Launchpad <span aria-hidden="true">→</span></b></a>
-        <a class="pick ga" href="https://gradient.handsonacademies.com/"><small>Python programmers · AI from scratch</small><b>Start Gradient <span aria-hidden="true">→</span></b></a>
-      </div>
-      <p class="fine">Both start free. Launchpad's full course is $29 once per family; Gradient is free.</p>
+  <section class="wrap courses" id="courses" aria-labelledby="courses-h">
+    <div class="courses-head">
+      <h2 id="courses-h">Courses</h2>
+      
     </div>
-    <div class="hero-shots" aria-hidden="true">
-      <figure class="shot"><img src="img/shots/launchpad-lab-code.jpg?v=9d7c8234" alt="" width="1100" height="750"></figure>
-      <figure class="shot drawing"><img src="img/shots/launchpad-lab-drawing.jpg?v=7f5f9fb0" alt="" width="420" height="420"></figure>
-    </div>
-  </section>
-
-  <section id="academies" class="track lp wrap" aria-labelledby="lp-h">
-    <div class="track-text">
-      <p class="meta">For parents and teachers · ages 11 to 13</p>
-      <h2 id="lp-h">Launchpad Academy: their first real code</h2>
-      <p>No experience needed. Children start with <code>print("Hello")</code> and work up to games, secret codes, pixel art and a text adventure of their own, in friendly steps with hints and automatic checks.</p>
-      <ul>
-        <li><b>15 lessons, 47 missions.</b> Turtle drawing, guess-the-number, ciphers, saved high scores, classes and a final game.</li>
-        <li><b>Made for kids.</b> They sign in with a family or class code and a PIN: no email, no ads, no tracking.</li>
-        <li><b>A home for grown-ups.</b> See what each child is working on, their progress and their code.</li>
-      </ul>
-      <p class="price"><b>Lessons 0 to 4 are free.</b> The whole course: $29 once per family, or $99 once per class. No subscription, 14-day money-back guarantee.</p>
-      <figure class="quote">
-        <blockquote>“I am 10 and wanted to learn to code, and it was fun, and I can code now.”</blockquote>
-        <figcaption>A 10-year-old who learned with Launchpad before it went online</figcaption>
-      </figure>
-      <a class="go" href="https://launchpad.handsonacademies.com/">Try the free lessons <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="shot"><img src="img/shots/launchpad-course.jpg?v=8ff0309a" alt="Launchpad's course page: lessons grouped in stages, starting with Liftoff and Hello, computer!" width="1024" height="560" loading="lazy"></figure>
-  </section>
-
-  <section class="track ga wrap" aria-labelledby="ga-h">
-    <div class="track-text">
-      <p class="meta">For Python programmers</p>
-      <h2 id="ga-h">Gradient Academy: build modern AI from scratch</h2>
-      <p>Write the pieces yourself in Python and NumPy, with no frameworks until you could have written them. The maths you need is taught as you go.</p>
-      <ul>
-        <li><b>Part I, lessons 0 to 7:</b> autograd, neural networks, a BPE tokenizer, attention, and a ~120k-parameter GPT you train, sample, cache and quantize.</li>
-        <li><b>Part II, lessons 8 to 16:</b> hardware, scaling laws, distributed training, fine-tuning, honest evals, RAG and agents, security and serving.</li>
-        <li><b>Checks that mean something:</b> numbers within tolerances, shape assertions, finite-difference gradient checks and future-token leak tests.</li>
-      </ul>
-      <p class="price"><b>Free.</b> 17 lessons, about 54 hours. Runs in your browser.</p>
-      <a class="go" href="https://gradient.handsonacademies.com/">Start lesson 0 <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="shot"><img src="img/shots/gradient-course.jpg?v=0d965944" alt="Gradient's course page: who it's for, what you train, and how it's checked" width="1024" height="560" loading="lazy"></figure>
-  </section>
-
-  <section class="reviews wrap" id="reviews" aria-labelledby="rev-h">
-    <h2 id="rev-h">What people think</h2>
-    <p class="rev-note">The rating is the average of every review sent on each site. The comments are a few we picked, shown with the writer's permission.</p>
-    <div class="ratings">
-      <article class="rating lp" data-api="https://crfxooxtcnmkuualtidm.supabase.co" data-key="sb_publishable_m1eK8hHRx_bXhxpqrWNTsg_ax8I34_o">
-        <h3>Launchpad</h3>
-        <div class="score" role="status"><span class="note">Loading the rating…</span></div>
-        <div class="said"></div>
-        <a class="write" href="https://launchpad.handsonacademies.com/#/feedback">Write a review of Launchpad <span aria-hidden="true">→</span></a>
+    <div class="cards">
+      <article class="card" data-group="kids">
+        <div class="cover" style="background:#ff8b3d"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path stroke="#3a1030" d="M4.2 -2.7L4.2 -2.7M0.7 -3.2L1.6 0.3M3.7 -8.7L-2.7 -5.2M12.5 -4.3L5.1 -12.5M8.3 8.6L16.5 -3.6M-8.9 6.5L8.4 12.7M-10.8 -14.6L-13.1 7.3M13 -22.2L-12.4 -18.7M27.8 2.6L16.8 -24.7M4.3 25.3L31 5.9M-26.6 5.6L1.6 29.2M-13.4 -32.6L-31.1 3.6M30.8 -28.5L-12.3 -37.6M37.7 19.3L36.1 -28.4M-10.6 38.8L38.8 24.6M-43.3 -6.7L-15.8 41M-4.4 -52.2L-46.7 -11.5M52.5 -23.6L-0.3 -56.7M37.5 42.3L58 -20.5M-34 43.6L35.5 48.5M-53.4 -29.2L-40.7 43M16.1 -67.4L-54.3 -36.1M72.5 -6.3L22.8 -69.9M24.6 66.4L76.5 -0.1M-61.2 36L19.2 71.9M-52 -58.4L-67.9 32M45.7 -72.7L-49.4 -66M84.6 22.3L54 -71.9M-1.3 85.2L85.8 30.8M-86.1 14.5L-9.5 88.4"/><path stroke="#fff4dc" d="M4.2 -2.7L4.5 -3.6M1.6 0.3L6.2 0.7M-2.7 -5.2L-1.5 2.9M5.1 -12.5L-5.9 -7.8M16.5 -3.6L7.1 -16.1M8.4 12.7L20.5 -2.2M-13.1 7.3L7.7 17M-12.4 -18.7L-17.5 7.5M16.8 -24.7L-13.4 -23.1M31 5.9L21.1 -26.5M1.6 29.2L33.8 9.8M-31.1 3.6L-1.9 32.8M-12.3 -37.6L-35.4 0.9M36.1 -28.4L-10.4 -42.6M38.8 24.6L41.5 -27.6M-15.8 41L39.1 30.3M-46.7 -11.5L-21.5 42.6M-0.3 -56.7L-49.5 -16.8M58 -20.5L4.5 -60.8M35.5 48.5L63.1 -16.5M-40.7 43L32.7 54.6M-54.3 -36.1L-47.5 41.6M22.8 -69.9L-54.4 -43.3M76.5 -0.1L30.1 -71.6M19.2 71.9L79.9 6.8M-67.9 32L13.1 76.9M-49.4 -66L-74.3 27M54 -71.9L-45.9 -73.7M85.8 30.8L62.5 -70.2M-9.5 88.4L86.1 39.6"/><path stroke="#c2185b" d="M4.5 -3.6L3 -4.7M6.2 0.7L8.4 -4.3M-1.5 2.9L7.6 4.5M-5.9 -7.8L-5 5M7.1 -16.1L-8.6 -11M20.5 -2.2L9.8 -19.3M7.7 17L24.3 -0.2M-17.5 7.5L6.4 21.2M-13.4 -23.1L-22 6.9M21.1 -26.5L-13.7 -27.8M33.8 9.8L25.8 -27.8M-1.9 32.8L36 14.3M-35.4 0.9L-5.9 36M-10.4 -42.6L-39.5 -2.5M41.5 -27.6L-7.8 -47.5M39.1 30.3L47 -26M-21.5 42.6L38.7 36.3M-49.5 -16.8L-27.6 43.5M4.5 -60.8L-51.8 -22.8M63.1 -16.5L10 -64.4M32.7 54.6L68 -11.8M-47.5 41.6L29.1 60.6M-54.4 -43.3L-54.4 39.2M30.1 -71.6L-53.6 -50.8M79.9 6.8L37.7 -72.6M13.1 76.9L82.7 14.3M-74.3 27L6.3 81.4M-45.9 -73.7L-80.4 21.1M62.5 -70.2L-41.5 -81.1M86.1 39.6L71 -67.5"/><path stroke="#3a1030" d="M3 -4.7L0.7 -3.2M8.4 -4.3L3.7 -8.7M7.6 4.5L12.5 -4.3M-5 5L8.3 8.6M-8.6 -11L-8.9 6.5M9.8 -19.3L-10.8 -14.6M24.3 -0.2L13 -22.2M6.4 21.2L27.8 2.6M-22 6.9L4.3 25.3M-13.7 -27.8L-26.6 5.6M25.8 -27.8L-13.4 -32.6M36 14.3L30.8 -28.5M-5.9 36L37.7 19.3M-39.5 -2.5L-10.6 38.8M-7.8 -47.5L-43.3 -6.7M47 -26L-4.4 -52.2M38.7 36.3L52.5 -23.6M-27.6 43.5L37.5 42.3M-51.8 -22.8L-34 43.6M10 -64.4L-53.4 -29.2M68 -11.8L16.1 -67.4M29.1 60.6L72.5 -6.3M-54.4 39.2L24.6 66.4M-53.6 -50.8L-61.2 36M37.7 -72.6L-52 -58.4M82.7 14.3L45.7 -72.7M6.3 81.4L84.6 22.3M-80.4 21.1L-1.3 85.2M-41.5 -81.1L-86.1 14.5M71 -67.5L-36.1 -88.4"/></svg></div>
+        <div class="words">
+          <h3><a href="launchpad/">Launchpad Academy</a></h3>
+          <p class="headline">Their first real code</p>
+          <p class="who">Ages 11 to 13, no experience needed</p>
+          <p class="free">First 5 lessons free</p>
+        </div>
       </article>
-      <article class="rating ga" data-api="https://qnlmemfshyxhevlkoipp.supabase.co" data-key="sb_publishable_Rtb-BUyV0N8LpUKx6iz-BQ_b-XWvxVW">
-        <h3>Gradient</h3>
-        <div class="score" role="status"><span class="note">Loading the rating…</span></div>
-        <div class="said"></div>
-        <a class="write" href="https://gradient.handsonacademies.com/#/feedback">Write a review of Gradient <span aria-hidden="true">→</span></a>
+      <article class="card" data-group="programmers">
+        <div class="cover" style="background:#2b4bdc"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path stroke="#8ff0c4" d="M0.8 14.8L0.8 14.8M2.8 15.8L-0.1 11.4M-0.6 9.3L-4.5 18.9M-5.9 20.6L9.4 17.4M11.7 17.5L-3.3 3M-4.7 1.1L-9.2 26.8M-9.9 29L18.6 16.3M20.9 15.5L-10 -3.8M-12.1 -5.2L-10.7 36.4M-10.4 39L27.5 11.5M29.5 9.7L-19.5 -8.1M-22.2 -8.7L-8.3 46.9M-7.1 49.5L34.7 3.1M36.1 0.5L-30.9 -9M-34 -8.6L-2 57M0.2 59.3L39.3 -8.4M39.9 -11.6L-43.3 -5.8M-46.3 -4.3L8.2 65.4M11.3 67.2L40.2 -22M39.8 -25.6L-55.3 1.6M-58.1 4.2L21.7 71.1M25.5 72L36.9 -36.8M35.4 -40.5L-65.8 13.3M-68 16.8L37.7 73M42 72.8L29 -51.5M26.2 -55L-73.5 28.7M-74.8 33.1L55.3 70.4M59.8 69L16.4 -64.8M12.5 -67.7L-77.3 47.2M-77.5 52.2L73.2 62.7"/><path stroke="#ffffff" d="M0.8 14.8L0.1 13.7M-0.1 11.4L-2.8 17.3M-4.5 18.9L7.1 17.1M9.4 17.4L-2.2 5M-3.3 3L-8.3 24.6M-9.2 26.8L16.3 17M18.6 16.3L-8 -2.3M-10 -3.8L-10.6 33.9M-10.7 36.4L25.4 13M27.5 11.5L-16.9 -7.3M-19.5 -8.1L-9.3 44.3M-8.3 46.9L33.1 5.5M34.7 3.1L-27.9 -9.1M-30.9 -9L-3.9 54.6M-2 57L38.4 -5.3M39.3 -8.4L-40.1 -7M-43.3 -5.8L5.3 63.5M8.2 65.4L40.4 -18.4M40.2 -22L-52.4 -0.6M-55.3 1.6L18 70M21.7 71.1L38.2 -33.1M36.9 -36.8L-63.4 10M-65.8 13.3L33.5 73M37.7 73L31.4 -47.9M29 -51.5L-71.9 24.5M-73.5 28.7L50.8 71.5M55.3 70.4L19.9 -61.7M16.4 -64.8L-76.8 42.3M-77.3 47.2L68.8 65.1M73.2 62.7L4 -73"/><path stroke="#9dc0ff" d="M0.1 13.7L-1.1 16M-2.8 17.3L4.9 16.5M7.1 17.1L-1.3 7.1M-2.2 5L-7.2 22.5M-8.3 24.6L14 17.3M16.3 17L-6.3 -0.7M-8 -2.3L-10.4 31.4M-10.6 33.9L23.2 14.4M25.4 13L-14.4 -6.4M-16.9 -7.3L-10 41.7M-9.3 44.3L31.4 7.7M33.1 5.5L-25 -9M-27.9 -9.1L-5.6 52.1M-3.9 54.6L37.4 -2.3M38.4 -5.3L-37 -7.9M-40.1 -7L2.6 61.5M5.3 63.5L40.2 -15M40.4 -18.4L-49.4 -2.6M-52.4 -0.6L14.5 68.7M18 70L39.1 -29.3M38.2 -33.1L-60.8 6.9M-63.4 10L29.4 72.6M33.5 73L33.5 -44.2M31.4 -47.9L-70.1 20.5M-71.9 24.5L46.4 72.3M50.8 71.5L23.2 -58.4M19.9 -61.7L-75.9 37.6M-76.8 42.3L64.3 67.2M68.8 65.1L8.4 -70.5M4 -73L-77.4 57.3"/><path stroke="#8ff0c4" d="M-1.1 16L2.8 15.8M4.9 16.5L-0.6 9.3M-1.3 7.1L-5.9 20.6M-7.2 22.5L11.7 17.5M14 17.3L-4.7 1.1M-6.3 -0.7L-9.9 29M-10.4 31.4L20.9 15.5M23.2 14.4L-12.1 -5.2M-14.4 -6.4L-10.4 39M-10 41.7L29.5 9.7M31.4 7.7L-22.2 -8.7M-25 -9L-7.1 49.5M-5.6 52.1L36.1 0.5M37.4 -2.3L-34 -8.6M-37 -7.9L0.2 59.3M2.6 61.5L39.9 -11.6M40.2 -15L-46.3 -4.3M-49.4 -2.6L11.3 67.2M14.5 68.7L39.8 -25.6M39.1 -29.3L-58.1 4.2M-60.8 6.9L25.5 72M29.4 72.6L35.4 -40.5M33.5 -44.2L-68 16.8M-70.1 20.5L42 72.8M46.4 72.3L26.2 -55M23.2 -58.4L-74.8 33.1M-75.9 37.6L59.8 69M64.3 67.2L12.5 -67.7M8.4 -70.5L-77.5 52.2M-77.4 57.3L77.5 60"/></svg></div>
+        <div class="words">
+          <h3><a href="gradient/">Gradient Academy</a></h3>
+          <p class="headline">Build modern AI from scratch</p>
+          <p class="who">For Python programmers</p>
+          <p class="free">Free</p>
+        </div>
       </article>
+      <div class="card soon"><h3>Bare Metal Academy</h3><p>Coming next</p></div>
     </div>
-    <template id="stars"><span class="stars5"><span class="off"><svg viewBox="0 0 120 24" aria-hidden="true"><path transform="translate(0 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(24 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(48 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(72 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(96 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span><span class="on"><svg viewBox="0 0 120 24" aria-hidden="true"><path transform="translate(0 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(24 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(48 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(72 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/><path transform="translate(96 0)" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span></span></template>
   </section>
 
-  <section class="how wrap" aria-labelledby="how">
-    <h2 id="how">How every academy works</h2>
+  <section class="wrap how" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">Every lesson works the same way</h2>
+    <img src="img/shots/launchpad-lab.jpg?v=9c03a831" alt="The lab: a Python program on the left, and the spiral it drew on the right" width="1400" height="759" loading="lazy">
     <ol>
-      <li><b>Read</b> <span>Short notes with examples you can try straight away.</span></li>
-      <li><b>Build</b> <span>Missions in a lab with a real editor. Your code runs in your browser.</span></li>
-      <li><b>Check</b> <span>Press Check: automatic tests say what works and what to fix.</span></li>
-      <li><b>Remember</b> <span>A short quiz checks the idea before the next lesson (retry as often as you like), and review cards bring it back later.</span></li>
+      <li><h3>Read</h3><p>Short notes with examples you can try straight away.</p></li>
+      <li><h3>Build</h3><p>Missions in a lab with a real editor. Your code runs in your browser.</p></li>
+      <li><h3>Check</h3><p>Press Check: automatic tests say what works and what to fix.</p></li>
+      <li><h3>Remember</h3><p>A short quiz before the next lesson, with as many retries as you like. Review cards bring the idea back later.</p></li>
     </ol>
   </section>
 
-  <section class="about wrap" aria-labelledby="about-h">
+  <section class="wrap reviews" id="reviews" aria-labelledby="rev-h">
+    <h2 id="rev-h">What people think</h2>
+    <p class="rev-note">The rating is the average of every review sent on each site. The comments are a few we picked, shown with the writer's permission.</p>
+    <div class="ratings">
+      <article class="rating" data-api="https://crfxooxtcnmkuualtidm.supabase.co" data-key="sb_publishable_m1eK8hHRx_bXhxpqrWNTsg_ax8I34_o">
+        <h3>Launchpad Academy</h3>
+        <div class="score" role="status">Loading the rating…</div>
+        <div class="said"></div>
+        <a href="https://launchpad.handsonacademies.com/#/feedback">Write a review of Launchpad Academy</a>
+      </article>
+      <article class="rating" data-api="https://qnlmemfshyxhevlkoipp.supabase.co" data-key="sb_publishable_Rtb-BUyV0N8LpUKx6iz-BQ_b-XWvxVW">
+        <h3>Gradient Academy</h3>
+        <div class="score" role="status">Loading the rating…</div>
+        <div class="said"></div>
+        <a href="https://gradient.handsonacademies.com/#/feedback">Write a review of Gradient Academy</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="mat quotes" aria-label="From learners"><div class="wrap"><figure><blockquote>“I am 10 and wanted to learn to code, and it was fun, and I can code now.”</blockquote><figcaption>A 10-year-old who learned with Launchpad before it went online</figcaption></figure></div></section>
+
+  <section class="wrap about" id="about" aria-labelledby="about-h">
     <h2 id="about-h">Who makes this</h2>
-    <p>Hands-On Academies is made by David Levy, a computer science student building the hands-on courses he wanted to learn from. Every mission comes with automatic checks and a tested model solution. Questions go to <span>help@handsonacademies.com</span>, ideas to <span>feedback@handsonacademies.com</span>; a real person answers.</p>
-    <p class="soon">Coming next: <b>Bare Metal Academy</b>, a third academy.</p>
+    <div>
+      <p>Hands-On Academies is made by David Levy, a computer science student building the hands-on courses he wanted to learn from. Every mission comes with automatic checks and a tested model solution.</p>
+      <p>Questions go to <b>help@handsonacademies.com</b>, ideas to <b>feedback@handsonacademies.com</b>. A real person answers.</p>
+    </div>
   </section>
 </main>
 
-<footer class="wrap bottom">
-  <span>© 2026 Hands-On Academies. No ads, no tracking, and children never give us their email.</span>
-  <nav class="legal" aria-label="Policies and contact">
-    <a href="https://launchpad.handsonacademies.com/#/privacy">Privacy</a>
-    <a href="https://launchpad.handsonacademies.com/#/terms">Terms</a>
-    <a href="https://launchpad.handsonacademies.com/#/refunds">Prices and refunds</a>
-    <span>Help: help@handsonacademies.com</span>
-    <span>Feedback: feedback@handsonacademies.com</span>
-  </nav>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Hands-On Academies. No ads, no tracking, and children never give us their email.</p>
+    <nav aria-label="Courses"><ul><li><a href="/launchpad/">Launchpad Academy</a></li><li><a href="/gradient/">Gradient Academy</a></li></ul></nav>
+    <nav aria-label="Policies"><ul>
+      <li><a href="https://launchpad.handsonacademies.com/#/privacy">Privacy</a></li>
+      <li><a href="https://launchpad.handsonacademies.com/#/terms">Terms</a></li>
+      <li><a href="https://launchpad.handsonacademies.com/#/refunds">Prices and refunds</a></li>
+    </ul></nav>
+  </div>
 </footer>
-
-<script>
-(function () {
-  var b = document.getElementById("theme");
-  function show() {
-    var dark = document.documentElement.dataset.theme !== "light";
-    var label = dark ? "Switch to light mode" : "Switch to dark mode";
-    b.setAttribute("aria-label", label); b.title = label;
-  }
-  b.addEventListener("click", function () {
-    var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("academies.theme", next); } catch (e) { }
-    show();
-  });
-  show();
-})();
-</script>
-<script>
-/* The star ratings: read from each academy's database (public_reviews() in its supabase/reviews.sql) when they come near the screen. */
-(function () {
-  function stars(n) {
-    var el = document.getElementById("stars").content.firstElementChild.cloneNode(true);
-    el.querySelector(".on").style.width = (n / 5 * 100) + "%";
-    el.setAttribute("role", "img"); el.setAttribute("aria-label", n + " out of 5 stars");
-    return el;
-  }
-  function text(tag, cls, t) { var el = document.createElement(tag); el.className = cls; el.textContent = t; return el; }
-  function load(card) {
-    var score = card.querySelector(".score"), said = card.querySelector(".said");
-    fetch(card.dataset.api + "/rest/v1/rpc/public_reviews", { method: "POST", body: "{}",
-      headers: { apikey: card.dataset.key, "Content-Type": "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error("public_reviews answered " + r.status); return r.json(); })
-      .then(function (d) {
-        if (!d.count) { score.replaceChildren(text("span", "note", "No reviews yet. Yours could be the first.")); return; }
-        score.replaceChildren(text("b", "avg", Number(d.average).toFixed(1)), stars(d.average),
-          text("span", "count", d.count === 1 ? "1 review" : d.count + " reviews"));
-        d.reviews.forEach(function (r) {
-          var q = document.createElement("blockquote");
-          q.append(stars(r.stars), text("p", "", r.message));
-          said.append(q);
-        });
-      })
-      .catch(function (e) { console.error(e); score.replaceChildren(text("span", "note", "The rating couldn't load just now.")); });
-  }
-  var cards = document.querySelectorAll(".rating");
-  if (!("IntersectionObserver" in window)) { cards.forEach(load); return; }
-  var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { seen.unobserve(e.target); load(e.target); } });
-  }, { rootMargin: "400px" });
-  cards.forEach(function (c) { seen.observe(c); });
-})();
-</script>
+<script src="page.js?v=423a44ba"></script>
+<script type="module" src="run-a1c3be8f/editor.js"></script>
 </body>
 </html>
