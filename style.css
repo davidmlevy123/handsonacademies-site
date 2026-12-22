@@ -124,3 +124,46 @@ h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height:
   .nav a { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---- redesign (Dec 2026): hero with start buttons and screenshots, one section per audience ---- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 64px 0 56px; }
+.picks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.pick { display: flex; flex-direction: column; gap: 2px; min-width: 230px; padding: 14px 18px; border-radius: 6px; text-decoration: none; color: #0b0f17; }
+.pick small { font-size: 12.5px; font-weight: 600; opacity: .8; }
+.pick b { font-size: 18px; }
+.pick.lp { background: linear-gradient(90deg, var(--lp1), var(--lp2)); }
+.pick.ga { background: linear-gradient(90deg, var(--ga1), var(--ga2)); }
+.pick:hover { filter: brightness(1.07); }
+.fine { margin: 14px 0 0; color: var(--faint); font-size: 14px; }
+.hero-shots { position: relative; aspect-ratio: 16 / 11; }
+.shot { margin: 0; border-radius: 6px; overflow: hidden; border: 1px solid var(--line2); background: var(--panel); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.shot img { display: block; width: 100%; height: auto; }
+.hero-shots .shot { position: absolute; width: 88%; }
+.hero-shots .back { right: 0; top: 0; opacity: .85; }
+.hero-shots .front { left: 0; bottom: 0; }
+.track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+.track.ga .shot { order: -1; }
+.track .meta { margin: 0 0 8px; font: 600 12.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.track.lp .meta { color: var(--lp1); } .track.ga .meta { color: var(--ga2); }
+.track h2 { margin: 0 0 12px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12; letter-spacing: -.02em; }
+.track p { color: var(--muted); margin: 0 0 14px; }
+.track ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.track li { color: var(--muted); padding-left: 18px; position: relative; }
+.track li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; }
+.track.lp li::before { background: var(--lp1); } .track.ga li::before { background: var(--ga2); }
+.track li b, .track .price b { color: var(--text); }
+.track code { font: 500 .92em "JetBrains Mono", ui-monospace, monospace; color: var(--text); }
+.track .price { padding: 12px 14px; border: 1px solid var(--line2); border-radius: 6px; background: var(--panel); }
+.track .go { display: inline-block; padding: 11px 18px; border-radius: 6px; font-weight: 700; text-decoration: none; color: #0b0f17; }
+.track.lp .go { background: linear-gradient(90deg, var(--lp1), var(--lp2)); }
+.track.ga .go { background: linear-gradient(90deg, var(--ga1), var(--ga2)); }
+.about { padding: 40px 0 56px; border-top: 1px solid var(--line); }
+.about h2 { margin: 0 0 10px; font-size: 22px; }
+.about p { color: var(--muted); max-width: 75ch; margin: 0 0 10px; }
+.about .soon { color: var(--faint); font-size: 14px; }
+@media (max-width: 900px) {
+  .hero, .track { grid-template-columns: 1fr; gap: 28px; }
+  .track.ga .shot { order: 0; }
+  .hero-shots { aspect-ratio: 16 / 12; }
+}
+@media (max-width: 520px) { .pick { min-width: 0; width: 100%; } }

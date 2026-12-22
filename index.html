@@ -49,83 +49,53 @@
 </header>
 
 <main>
-  <section class="hero wrap">
-    <p class="eyebrow">Three hands-on coding academies</p>
-    <h1>Learn to code by building real things.</h1>
-    <p class="lede">Hands-on coding courses where you write the code yourself, with automatic checks on every mission. Everything runs in your browser: nothing to install.</p>
-    <div class="facts">
-      <span><b>Missions</b> you solve in a real code editor</span>
-      <span><b>Automatic checks</b> that tell you what to fix</span>
-      <span><b>Quizzes and review</b> so it sticks</span>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-text">
+      <p class="eyebrow">Hands-on coding courses, in your browser</p>
+      <h1 id="title">Learn to code by building real things.</h1>
+      <p class="lede">You write real Python yourself, mission by mission, and automatic checks tell you what works and what to fix. Nothing to install, and you can start without an account.</p>
+      <div class="picks">
+        <a class="pick lp" href="https://launchpad.handsonacademies.com/"><small>Kids 11 to 13 · Python from zero</small><b>Start Launchpad <span aria-hidden="true">→</span></b></a>
+        <a class="pick ga" href="https://gradient.handsonacademies.com/"><small>Python programmers · AI from scratch</small><b>Start Gradient <span aria-hidden="true">→</span></b></a>
+      </div>
+      <p class="fine">Both start free. Launchpad's full course is $29 once per family; Gradient is free.</p>
+    </div>
+    <div class="hero-shots" aria-hidden="true">
+      <figure class="shot back"><img src="img/shots/gradient-lesson.jpg" alt="" width="1024" height="560"></figure>
+      <figure class="shot front"><img src="img/shots/launchpad-lesson.jpg" alt="" width="1024" height="560"></figure>
     </div>
   </section>
 
-  <section id="academies" class="wrap cards" aria-label="The academies">
+  <section id="academies" class="track lp wrap" aria-labelledby="lp-h">
+    <div class="track-text">
+      <p class="meta">For parents and teachers · ages 11 to 13</p>
+      <h2 id="lp-h">Launchpad Academy: their first real code</h2>
+      <p>No experience needed. Children start with <code>print("Hello")</code> and work up to games, secret codes, pixel art and a text adventure of their own, in friendly steps with hints and automatic checks.</p>
+      <ul>
+        <li><b>15 lessons, 47 missions.</b> Turtle drawing, guess-the-number, ciphers, saved high scores, classes and a final game.</li>
+        <li><b>Made for kids.</b> They sign in with a family or class code and a PIN: no email, no ads, no tracking.</li>
+        <li><b>A home for grown-ups.</b> See what each child is working on, their progress and their code.</li>
+      </ul>
+      <p class="price"><b>Lessons 0 to 4 are free.</b> The whole course: $29 once per family, or $99 once per class. No subscription, 14-day money-back guarantee.</p>
+      <a class="go" href="https://launchpad.handsonacademies.com/">Try the free lessons <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="shot"><img src="img/shots/launchpad-course.jpg" alt="Launchpad's course page: lessons grouped in stages, starting with Liftoff and Hello, computer!" width="1024" height="560" loading="lazy"></figure>
+  </section>
 
-    <article class="card lp">
-      <a class="art" href="https://launchpad.handsonacademies.com/" tabindex="-1" aria-hidden="true"><img src="img/launchpad.jpg" alt="A rocket trail curving through a starry sky towards a ringed planet" width="960" height="360"></a>
-      <div class="body">
-        <p class="meta">Ages 11–13 · Python from zero</p>
-        <h2><a href="https://launchpad.handsonacademies.com/">Launchpad Academy</a></h2>
-        <p>Your first steps in real coding, no experience needed. Draw with a turtle, build games, crack secret codes,
-          and finish with a text adventure of your own.</p>
-        <ul>
-          <li>Free: first programs, decisions and turtle drawing (lessons 0–4)</li>
-          <li>Then: games, secret codes, pixel art, saved high scores and classes</li>
-          <li>Ends with a text adventure and a game of their own</li>
-        </ul>
-      </div>
-      <div class="foot">
-        <span class="detail">15 lessons · 5 free · then $29 once, no subscription</span>
-        <a class="go" href="https://launchpad.handsonacademies.com/">Start Launchpad <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="card ga">
-      <a class="art" href="https://gradient.handsonacademies.com/" tabindex="-1" aria-hidden="true"><img src="img/gradient.jpg" alt="A glowing loss curve with dots stepping down it, like gradient descent" width="960" height="360"></a>
-      <div class="body">
-        <p class="meta">Python programmers · AI from scratch</p>
-        <h2><a href="https://gradient.handsonacademies.com/">Gradient Academy</a></h2>
-        <p>Build modern AI from scratch in Python and NumPy, one piece at a time, until you've trained, sampled and
-          quantized a small GPT of your own.</p>
-        <ul>
-          <li>Part I: autograd, a BPE tokenizer, attention, and a ~120k-parameter GPT you train</li>
-          <li>Part II: hardware, scaling, fine-tuning, evals, RAG, agents and serving</li>
-          <li>You need comfortable Python; the maths is taught as you go</li>
-        </ul>
-      </div>
-      <div class="foot">
-        <span class="detail">17 lessons · free</span>
-        <a class="go" href="https://gradient.handsonacademies.com/">Start Gradient <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="card bm soon" aria-label="Bare Metal Academy, coming soon">
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice">
-          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M0 40h120l20 20h90"/><path d="M0 90h80l20-20h70"/><path d="M0 140h140l20-20h70"/>
-            <path d="M480 50H360l-20 20h-90"/><path d="M480 110H380l-20 10h-110"/><path d="M480 150H330l-20-20h-60"/>
-            <path d="M200 0v40M230 0v30M260 0v40M200 180v-40M230 180v-30M260 180v-40"/>
-          </g>
-          <g fill="currentColor"><circle cx="230" cy="60" r="3"/><circle cx="170" cy="70" r="3"/><circle cx="230" cy="120" r="3"/>
-            <circle cx="250" cy="70" r="3"/><circle cx="250" cy="120" r="3"/><circle cx="250" cy="130" r="3"/></g>
-          <rect x="185" y="40" width="90" height="100" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="197" cy="52" r="3" fill="currentColor"/>
-        </svg>
-        <span class="tag">Coming soon</span>
-      </div>
-      <div class="body">
-        <p class="meta">Coming soon</p>
-        <h2>Bare Metal Academy</h2>
-        <p>The third academy is on its way.</p>
-      </div>
-      <div class="foot">
-        <span class="detail">Not open yet</span>
-        <span class="go off" aria-disabled="true">Coming soon</span>
-      </div>
-    </article>
-
+  <section class="track ga wrap" aria-labelledby="ga-h">
+    <div class="track-text">
+      <p class="meta">For Python programmers</p>
+      <h2 id="ga-h">Gradient Academy: build modern AI from scratch</h2>
+      <p>Write the pieces yourself in Python and NumPy, with no frameworks until you could have written them. The maths you need is taught as you go.</p>
+      <ul>
+        <li><b>Part I, lessons 0 to 7:</b> autograd, neural networks, a BPE tokenizer, attention, and a ~120k-parameter GPT you train, sample, cache and quantize.</li>
+        <li><b>Part II, lessons 8 to 16:</b> hardware, scaling laws, distributed training, fine-tuning, honest evals, RAG and agents, security and serving.</li>
+        <li><b>Checks that mean something:</b> numbers within tolerances, shape assertions, finite-difference gradient checks and future-token leak tests.</li>
+      </ul>
+      <p class="price"><b>Free.</b> 17 lessons, about 54 hours. Runs in your browser.</p>
+      <a class="go" href="https://gradient.handsonacademies.com/">Start lesson 0 <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="shot"><img src="img/shots/gradient-course.jpg" alt="Gradient's course page: who it's for, what you train, and how it's checked" width="1024" height="560" loading="lazy"></figure>
   </section>
 
   <section class="how wrap" aria-labelledby="how">
@@ -137,6 +107,12 @@
       <li><b>Remember</b> <span>A short quiz checks the idea before the next lesson (retry as often as you like), and review cards bring it back later.</span></li>
     </ol>
   </section>
+
+  <section class="about wrap" aria-labelledby="about-h">
+    <h2 id="about-h">Who makes this</h2>
+    <p>Hands-On Academies is made by David Levy, a computer science student building the hands-on courses he wanted to learn from. Every mission comes with automatic checks and a tested model solution. Questions go to <a href="mailto:help@handsonacademies.com">help@handsonacademies.com</a>, ideas to <a href="mailto:feedback@handsonacademies.com">feedback@handsonacademies.com</a>; a real person answers.</p>
+    <p class="soon">Coming next: <b>Bare Metal Academy</b>, a third academy.</p>
+  </section>
 </main>
 
 <footer class="wrap bottom">
@@ -144,7 +120,7 @@
   <nav class="legal" aria-label="Policies and contact">
     <a href="https://launchpad.handsonacademies.com/#/privacy">Privacy</a>
     <a href="https://launchpad.handsonacademies.com/#/terms">Terms</a>
-    <a href="https://launchpad.handsonacademies.com/#/refunds">Payments and refunds</a>
+    <a href="https://launchpad.handsonacademies.com/#/refunds">Prices and refunds</a>
     <a href="mailto:help@handsonacademies.com">Help: help@handsonacademies.com</a>
     <a href="mailto:feedback@handsonacademies.com?subject=Feedback">Send feedback</a>
   </nav>
