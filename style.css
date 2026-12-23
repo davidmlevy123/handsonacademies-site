@@ -102,10 +102,17 @@ h1 { font-size: clamp(30px, 4.1vw, 58px); line-height: 1.04; }
 .group > h3 { font-size: 24px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: 6px; overflow: hidden; }
-.result { display: flex; flex-direction: column; gap: 14px; min-height: 278px; padding: 22px 24px 18px; background: var(--cover); color: var(--cover-ink); }
-.result pre { flex: 1; padding: 14px 16px; border-radius: 4px; background: #fff; color: #14201c; font: 500 15px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.result pre b { color: #a3195b; font-weight: 600; }
-.result figcaption { font-size: 16px; line-height: 1.35; font-weight: 550; }
+.art { background: var(--cover); color: var(--cover-ink); }
+.picture { position: relative; aspect-ratio: 620 / 270; overflow: hidden; }
+.picture > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.art figcaption { padding: 11px 24px 12px; font-size: 16px; line-height: 1.35; font-weight: 550; }
+/* cards lean towards the pointer, and their picture runs (.go), on hover and when tapped: see page.js */
+.card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--press, 1)); transition: transform .25s ease-out; }
+.racer { transform: translateX(var(--mid)); transition: transform .9s cubic-bezier(.45, .05, .4, 1); }
+.go .racer { transform: translateX(var(--end)); }
+.go .legs { animation: paddle .18s 5 alternate ease-in-out; }
+.go .legs + .legs { animation-direction: alternate-reverse; }
+@keyframes paddle { from { transform: translateX(-1.6px); } to { transform: translateX(1.6px); } }
 .words { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
 .card h4 { margin: 0; font: 400 23px/1.08 var(--display); }
 .card h4 a { text-decoration: none; }
@@ -253,4 +260,4 @@ footer a:hover { text-decoration-color: currentColor; }
 }
 @media (max-width: 460px) { .how ol { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
 @media (pointer: coarse) { .editor pre, .editor textarea { font-size: 16px; } }      /* smaller text makes iPhones zoom in */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .racer { transition: none; } .go .legs { animation: none; } }

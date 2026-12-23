@@ -26,6 +26,68 @@
     seen.observe(demo);
   }
 
+  /* the course cards move: they lean towards the mouse or the finger, and their picture runs. A tap or a click shows
+     that for a moment before the course's page opens. Without this script, or for a visitor who asked for less
+     movement, a card is a plain link. */
+  var TAU = 2 * Math.PI;
+  /* Gradient's picture (mission 0.1): the same sum as in the course, with the wave moving outwards */
+  function swirl(card) {
+    var box = card.querySelector(".picture"), W = 744, H = 324, STEPS = 1024;
+    var canvas = document.createElement("canvas"), g = canvas.getContext("2d");
+    canvas.width = W; canvas.height = H;
+    var phase = new Uint16Array(W * H), colours = new Uint32Array(STEPS), image = g.createImageData(W, H);
+    var out = new Uint32Array(image.data.buffer), shift = 0, last = 0;
+    for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) {
+      var x = 2 * i / (W - 1) - 1, y = (2 * j / (H - 1) - 1) * H / W;
+      var p = (20 * Math.sqrt(x * x + y * y) + 3 * Math.atan2(y, x)) / TAU;
+      phase[j * W + i] = Math.floor((p - Math.floor(p)) * STEPS) % STEPS;
+    }
+    for (var s = 0; s < STEPS; s++) {
+      var c = [0, 2, 4].map(function (k) { return Math.round(255 * (.5 + .5 * Math.cos(s / STEPS * TAU + k))); });
+      colours[s] = (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0;
+    }
+    function frame(now) {
+      shift += Math.min(50, now - last) / 1000 * STEPS * .9; last = now;
+      var by = STEPS - Math.floor(shift) % STEPS;
+      for (var n = 0; n < out.length; n++) out[n] = colours[(phase[n] + by) % STEPS];
+      g.putImageData(image, 0, 0);
+      if (!canvas.isConnected) box.append(canvas);
+      if (card.classList.contains("go")) requestAnimationFrame(frame); else last = 0;
+    }
+    return function () { if (!last) { last = performance.now(); requestAnimationFrame(frame); } };
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".card").forEach(function (card) {
+    var link = card.querySelector("h4 a"), run = null, leaving = 0;
+    function go() {
+      card.classList.add("go");
+      if (card.dataset.course === "gradient") { run = run || swirl(card); run(); }
+    }
+    function lean(e, most) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 2 * most + "deg");
+      card.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 2 * most + "deg");
+    }
+    function rest() {
+      ["--rx", "--ry", "--press"].forEach(function (v) { card.style.removeProperty(v); });
+      if (!leaving) card.classList.remove("go");
+    }
+    card.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") go(); });
+    card.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") lean(e, 4); });
+    card.addEventListener("pointerdown", function (e) { lean(e, 7); card.style.setProperty("--press", ".97"); });
+    card.addEventListener("pointerup", function () { card.style.removeProperty("--press"); });
+    card.addEventListener("pointerleave", rest);
+    card.addEventListener("pointercancel", rest);
+    link.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;      // a new tab or window: leave it to the browser
+      e.preventDefault();
+      if (leaving) return;
+      var seen = card.classList.contains("go");                          // a mouse has watched it already
+      leaving = setTimeout(function () { location.href = link.href; }, seen ? 180 : 750);
+      go();
+    });
+    window.addEventListener("pageshow", function () { leaving = 0; rest(); });       // back from the course's page
+  });
+
   /* a course page's screenshots, opened large: arrow keys or buttons to move, Esc, the X or a click outside to leave.
      Without this script (or with Ctrl+click) each one is a plain link to its picture. */
   var viewer = document.getElementById("viewer");
